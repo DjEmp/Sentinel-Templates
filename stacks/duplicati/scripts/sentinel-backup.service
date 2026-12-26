@@ -1,0 +1,10 @@
+[Unit]
+Description=Prepare Sentinel Docker backups for Duplicati
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/docker/duplicati/sentinel-backup.sh
+TimeoutStartSec=30min
+UMask=0077

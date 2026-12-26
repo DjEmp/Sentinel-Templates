@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Sentinel Docker staging at 03:45 Canary Islands time
+
+[Timer]
+OnCalendar=*-*-* 03:45:00 Atlantic/Canary
+AccuracySec=1s
+Persistent=true
+Unit=sentinel-backup.service
+
+[Install]
+WantedBy=timers.target

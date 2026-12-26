@@ -1,0 +1,24 @@
+services:
+  duplicati:
+    image: duplicati/duplicati:latest
+    container_name: duplicati
+    restart: unless-stopped
+    ports:
+      - "${DUPLICATI_BIND_IP:-127.0.0.1}:8200:8200"
+    environment:
+      TZ: "${TZ:-Atlantic/Canary}"
+      SETTINGS_ENCRYPTION_KEY: "${DUPLICATI_KEY:?Set DUPLICATI_KEY}"
+      DUPLICATI__WEBSERVICE_PASSWORD: "${DUPLICATI_PASSWORD:?Set DUPLICATI_PASSWORD}"
+      DUPLICATI__WEBSERVICE_ALLOWED_HOSTNAMES: "${DUPLICATI_ALLOWED_HOSTNAMES:-sentinel}"
+    volumes:
+      - /opt/docker/duplicati/data:/data
+      - type: bind
+        source: /mnt/sentinel-sd/backups/duplicati
+        target: /backups
+        bind:
+          create_host_path: false
+      - /opt/docker/duplicati/staging:/staging:ro
+      - /opt/docker:/source/docker:ro
+      - /opt/dockhand:/source/dockhand:ro
+      - /etc:/source/system:ro
+      - /boot/firmware:/source/firmware:ro
