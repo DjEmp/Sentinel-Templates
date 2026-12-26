@@ -3,32 +3,6 @@
   "templates": [
     {
       "type": 3,
-      "title": "Homarr",
-      "name": "homarr",
-      "description": "Modern self-hosted dashboard. Requires a unique encryption key.",
-      "categories": [
-        "Dashboard"
-      ],
-      "platform": "linux",
-      "repository": {
-        "url": "https://github.com/DjEmp/Sentinel-Templates",
-        "stackfile": "stacks/homarr/compose.yaml"
-      },
-      "env": [
-        {
-          "name": "SECRET_ENCRYPTION_KEY",
-          "label": "Encryption key",
-          "description": "Unique random 64-character hexadecimal key; keep private."
-        },
-        {
-          "name": "TZ",
-          "label": "Time zone",
-          "default": "Atlantic/Canary"
-        }
-      ]
-    },
-    {
-      "type": 3,
       "title": "Beszel",
       "name": "beszel",
       "description": "Lightweight server monitoring with Hub and Agent. Requires system key and token.",
