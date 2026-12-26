@@ -1,0 +1,11 @@
+services:
+  homarr:
+    image: ghcr.io/homarr-labs/homarr:latest
+    restart: unless-stopped
+    ports:
+      - "7575:7575"
+    volumes:
+      - /opt/docker/homarr/appdata:/appdata
+    environment:
+      SECRET_ENCRYPTION_KEY: "${SECRET_ENCRYPTION_KEY:?Set a unique 64-character hexadecimal key}"
+      TZ: "${TZ:-Atlantic/Canary}"
