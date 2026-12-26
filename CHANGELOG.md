@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+- Remove Homarr stack and catalog entry.
+- Retain Beszel unchanged.
+
 ## 0.2.0
 - Add Beszel Hub and Agent stack and catalog entry.
 - Document migration, persistent data, credentials and manual updates.
